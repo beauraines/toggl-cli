@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.8.26](https://github.com/beauraines/toggl-cli/compare/v2.8.25...v2.8.26) (2026-12-03)
+
 ### [2.8.25](https://github.com/beauraines/toggl-cli/compare/v2.8.24...v2.8.25) (2026-12-03)
 
 
