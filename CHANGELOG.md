@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.8.24](https://github.com/beauraines/toggl-cli/compare/v2.8.23...v2.8.24) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump dotenv from 17.4.2 to 18.0.10 ([#270](https://github.com/beauraines/toggl-cli/issues/270)) ([553892f](https://github.com/beauraines/toggl-cli/commit/553892f04b222beaac851b99a51822a6413d413f))
+
 ### [2.8.23](https://github.com/beauraines/toggl-cli/compare/v2.8.22...v2.8.23) (2026-12-03)
 
 ### [2.8.22](https://github.com/beauraines/toggl-cli/compare/v2.8.21...v2.8.22) (2026-11-18)
