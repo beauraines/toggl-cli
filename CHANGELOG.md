@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.8.25](https://github.com/beauraines/toggl-cli/compare/v2.8.24...v2.8.25) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump chalk from 4.1.2 to 6.0.1 ([#271](https://github.com/beauraines/toggl-cli/issues/271)) ([e725da4](https://github.com/beauraines/toggl-cli/commit/e725da47358b32a3101261f3b3281e19192a6669))
+
 ### [2.8.24](https://github.com/beauraines/toggl-cli/compare/v2.8.23...v2.8.24) (2026-12-03)
 
 
