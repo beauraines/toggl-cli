@@ -9,9 +9,7 @@
   "scripts": {
     "test": "NODE_OPTIONS='--experimental-vm-modules' jest",
     "lint": "eslint . ./**/*.js ./**/*.mjs",
-    "lint:fix": "eslint . ./**/*.js ./**/*.mjs --fix",
-    "release": "standard-version",
-    "should-release": "should-release"
+    "lint:fix": "eslint . ./**/*.js ./**/*.mjs --fix"
   },
   "type": "module",
   "keywords": [
@@ -45,8 +43,6 @@
     "eslint": "^10.0.2",
     "eslint-plugin-jest": "^29.5.0",
     "globals": "^17.3.0",
-    "jest": "^30.2.0",
-    "should-release": "github:beauraines/should-release",
-    "standard-version": "^9.5.0"
+    "jest": "^30.2.0"
   }
 }
