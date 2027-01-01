@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.8.27](https://github.com/beauraines/toggl-cli/compare/v2.8.26...v2.8.27) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** bump http-cache-semantics from 4.1.1 to 4.3.0 ([#274](https://github.com/beauraines/toggl-cli/issues/274)) ([e7b9612](https://github.com/beauraines/toggl-cli/commit/e7b9612142d0e3c445629f2e5d605fa3328da04d))
+* **deps:** bump js-yaml ([#278](https://github.com/beauraines/toggl-cli/issues/278)) ([515ab20](https://github.com/beauraines/toggl-cli/commit/515ab201f5bf01df0ffabe92e6954561abef4648))
+* **deps:** bump yargs from 18.2.0 to 18.2.1 ([#277](https://github.com/beauraines/toggl-cli/issues/277)) ([af0e3ae](https://github.com/beauraines/toggl-cli/commit/af0e3aecf36387614c6d2fb004b381ca2a7d8cf5))
+* validate edit times before contacting Toggl ([#275](https://github.com/beauraines/toggl-cli/issues/275)) ([05942d0](https://github.com/beauraines/toggl-cli/commit/05942d096b31ae5deb7523061a0600a51c5d815d))
+
 ### [2.8.26](https://github.com/beauraines/toggl-cli/compare/v2.8.25...v2.8.26) (2026-12-03)
 
 ### [2.8.25](https://github.com/beauraines/toggl-cli/compare/v2.8.24...v2.8.25) (2026-12-03)
