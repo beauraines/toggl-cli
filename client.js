@@ -53,14 +53,7 @@ export default async function () {
   const apiToken = process.env.TOGGL_API_TOKEN || conf?.api_token
   debug(apiToken)
 
-  let client
-  try {
-      client = togglClient({ apiToken });
-  } catch (error) {
-     console.error(error.message);
-     console.error('There was a problem')
-     process.exit(1)
-   }
+  const client = togglClient({ apiToken })
 
   // Wrap request method to handle errors and warn on quota
   const originalRequest = client.request.bind(client)
