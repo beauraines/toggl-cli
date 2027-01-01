@@ -1,13 +1,15 @@
 /* eslint-disable no-unused-expressions */
 import Client from '../client.js'
-import { defaultWorkspaceId, getProjectByName, getProjectById, appName, displayTimeEntry, parseTime } from '../utils.js'
+import { defaultWorkspaceId, getProjectByName, getProjectById, appName, displayTimeEntry } from '../utils.js'
 import dayjs from 'dayjs'
+import customParseFormat from 'dayjs/plugin/customParseFormat.js'
 import debugClient from 'debug'
 import utc from 'dayjs/plugin/utc.js'
 import timezone from 'dayjs/plugin/timezone.js'
 import yargs from 'yargs'
 dayjs.extend(utc)
 dayjs.extend(timezone)
+dayjs.extend(customParseFormat)
 
 const debug = debugClient('toggl-cli-edit');
 
@@ -21,8 +23,30 @@ export const builder = {
   e: { alias: ['end', 'endTime'], describe: 'The end time for the task, e.g. 13:00 12:45AM.', type: 'string', demandOption: false }
 }
 
+function parseEditTime (value, option) {
+  if (value === undefined) return
+
+  const input = typeof value === 'string' ? value.trim() : ''
+  const clock = input.toUpperCase().replace(/\s+([AP]M)$/, '$1')
+  const time = dayjs(clock, ['H:mm', 'HH:mm', 'h:mmA', 'hh:mmA'], true)
+  if (time.isValid()) return time
+
+  // Limit date parsing to full dates. Day.js accepts a lone hour as a date.
+  const datePart = input.slice(0, 10)
+  const timePart = input.slice(10)
+  const isoTime = /^[T ]([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/
+  if (dayjs(datePart, 'YYYY-MM-DD', true).isValid() && (!timePart || isoTime.test(timePart))) {
+    const date = dayjs(input)
+    if (date.isValid()) return date
+  }
+
+  throw new Error(`Invalid ${option} time. Use 13:00, 4:50PM or an ISO timestamp.`)
+}
+
 export const handler = async function (argv) {
-  if (!(argv.d || argv.p || argv.s || argv.e)) {
+  const startTime = parseEditTime(argv.startTime, '--start')
+  const endTime = parseEditTime(argv.endTime, '--end')
+  if (!(argv.d || argv.p || startTime || endTime)) {
     console.error('At least one option must be provided, description, project, start or end')
     yargs().help()
     yargs().exit(1, new Error('At least one option must be provided, description, project, start or end'))
@@ -40,21 +64,6 @@ export const handler = async function (argv) {
     } else {
       project = await getProjectById(params.workspace_id, argv.projectId)
     }
-  }
-
-  let startTime, endTime
-  if (dayjs(argv.startTime).isValid()) {
-    startTime = argv.startTime
-  } else {
-    // Parse the time and set it based upon the current time
-    startTime = parseTime(argv.startTime)
-  }
-
-  if (dayjs(argv.endTime).isValid()) {
-    endTime = argv.endTime
-  } else {
-    // Parse the time and set it based upon the current time
-    endTime = parseTime(argv.endTime)
   }
 
   params.created_with = appName
